@@ -26,3 +26,8 @@ variable "acm_certificate_arn" {
   description = "Issued ACM certificate (us-east-1) attached to CloudFront"
   type        = string
 }
+
+variable "alert_email" {
+  description = "Email address that receives CloudWatch alarm notifications"
+  type        = string
+}
