@@ -102,3 +102,9 @@ resource "aws_cloudwatch_metric_alarm" "cloudfront_5xx" {
   alarm_actions       = [aws_sns_topic.alerts_use1.arn]
   ok_actions          = [aws_sns_topic.alerts_use1.arn]
 }
+
+# API Gateway access logs (one JSON line per request)
+resource "aws_cloudwatch_log_group" "api_access" {
+  name              = "/aws/vendedlogs/apigateway/portfolio-access"
+  retention_in_days = 30
+}
