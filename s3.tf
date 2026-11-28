@@ -36,6 +36,30 @@ resource "aws_s3_bucket_policy" "site" {
     Version = "2012-10-17"
     Statement = [
       {
+        Sid       = "AllowCloudFrontRead"
+        Effect    = "Allow"
+        Principal = { Service = "cloudfront.amazonaws.com" }
+        Action    = "s3:GetObject"
+        Resource  = "${aws_s3_bucket.site.arn}/*"
+        Condition = {
+          StringEquals = {
+            "AWS:SourceArn" = aws_cloudfront_distribution.site.arn
+          }
+        }
+      },
+      {
+        Sid       = "AllowCloudFrontList"
+        Effect    = "Allow"
+        Principal = { Service = "cloudfront.amazonaws.com" }
+        Action    = "s3:ListBucket"
+        Resource  = aws_s3_bucket.site.arn
+        Condition = {
+          StringEquals = {
+            "AWS:SourceArn" = aws_cloudfront_distribution.site.arn
+          }
+        }
+      },
+      {
         Sid       = "PublicReadGetObject"
         Effect    = "Allow"
         Principal = "*"
@@ -45,7 +69,7 @@ resource "aws_s3_bucket_policy" "site" {
           StringLike = {
             "aws:referer" = [
               "https://${var.domain_name}/*",
-              "https://www.${var.domain_name}/*",
+              "https://${join(".", ["www", var.domain_name])}/*",
             ]
           }
         }
