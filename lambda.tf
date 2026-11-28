@@ -9,7 +9,7 @@ resource "aws_lambda_function" "visitor_counter" {
   logging_config {
     log_format            = "JSON"
     application_log_level = "INFO"
-    system_log_level      = "WARN"
+    system_log_level      = "INFO"
     log_group             = aws_cloudwatch_log_group.lambda.name
   }
 
