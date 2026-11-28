@@ -9,12 +9,12 @@ resource "aws_cloudfront_origin_access_control" "site" {
 resource "aws_cloudfront_distribution" "site" {
   enabled             = true
   is_ipv6_enabled     = true
-  http_version        = "http1.1"
+  http_version        = "http2and3"
   price_class         = "PriceClass_All"
   default_root_object = "index.html"
   aliases             = [var.domain_name, join(".", ["www", var.domain_name])]
   tags = {
-    Name = " Portfolio-website"
+    Name = "Portfolio-website"
   }
 
   origin {
