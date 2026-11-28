@@ -6,6 +6,13 @@ resource "aws_lambda_function" "visitor_counter" {
   timeout       = 10
   memory_size   = 128
 
+  logging_config {
+    log_format            = "JSON"
+    application_log_level = "INFO"
+    system_log_level      = "WARN"
+    log_group             = aws_cloudwatch_log_group.lambda.name
+  }
+
   filename = "placeholder.zip"
 
   reserved_concurrent_executions = 5
