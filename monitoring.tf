@@ -108,3 +108,20 @@ resource "aws_cloudwatch_log_group" "api_access" {
   name              = "/aws/vendedlogs/apigateway/portfolio-access"
   retention_in_days = 30
 }
+
+# Alarm if any invocation takes over 2s (healthy max is a few hundred ms, timeout is 10s)
+resource "aws_cloudwatch_metric_alarm" "lambda_duration" {
+  alarm_name          = "portfolio-lambda-duration"
+  alarm_description   = "A visitor-counter invocation took longer than 2 seconds"
+  namespace           = "AWS/Lambda"
+  metric_name         = "Duration"
+  dimensions          = { FunctionName = aws_lambda_function.visitor_counter.function_name }
+  statistic           = "Maximum"
+  period              = 300
+  evaluation_periods  = 1
+  threshold           = 2000
+  comparison_operator = "GreaterThanOrEqualToThreshold"
+  treat_missing_data  = "notBreaching"
+  alarm_actions       = [aws_sns_topic.alerts.arn]
+  ok_actions          = [aws_sns_topic.alerts.arn]
+}
